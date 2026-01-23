@@ -1,17 +1,15 @@
  /// <reference types="cypress" />
 import { LogoutPage } from '../pages/LogoutPage';
-const logoutPage = new LogoutPage();
 
 describe('Logout Test', () => {
-   beforeEach(async () => {
-    cy.visit('/');
-  })
+  let logoutPage: LogoutPage;
 
-  
-  it('user should be able to login with valid credentials', () => {
-  logoutPage.logout();
+  beforeEach(() => {
+    logoutPage = new LogoutPage();
+    cy.visit('/');
   });
 
-    
-  
-})
+  it('user should be able to logout', () => {
+    logoutPage.logout();
+  });
+});

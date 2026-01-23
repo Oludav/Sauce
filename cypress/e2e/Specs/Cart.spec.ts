@@ -1,24 +1,23 @@
- /// <reference types="cypress" />
+/// <reference types="cypress" />
 import { CartPage } from '../pages/CartPage';
-const cartPage = new CartPage();
 
-describe('Login Test', () => {
-   beforeEach(async () => {
+describe('Cart Test', () => {
+  let cartPage: CartPage;
+
+  beforeEach(() => {
+    cartPage = new CartPage();
     cy.visit('/');
-  })
-
-  
+  });
 
   it('Verify user can select item to add to cart', () => {
-  cartPage.addtoCart();
+    cartPage.addToCart();
   });
 
-  it('Verify that user can validated cart', () => {
-  cartPage.validateCart();
+  it('Verify that user can validate cart', () => {
+    cartPage.validateCart();
   });
-  
+
   it('Verify that user can checkout', () => {
-  cartPage.validatecartCheckout();
+    cartPage.validateCartCheckout();
   });
-
-})
+});

@@ -1,71 +1,42 @@
-import { getRandomUser } from '../../data/data';  
-export class LogoutPage { 
-  // Locators for the elements on the Login page
-  private usernameField = '[data-test="username"]';
-  private passwordField = '[data-test="password"]';
-  private loginButton = '[data-test="login-button"]';
+import { BasePage } from './BasePage';
+
+export class LogoutPage extends BasePage {
+  // Logout-specific locators
   private logoutButton = '#logout_sidebar_link';
 
-
-
-
-  getusernameField() {
-    return cy.get(this.usernameField);
-  }
-  typeUsername(username: string) {
-    this.getusernameField().type(username);
-  }
-  
-  getpasswordField() {
-    return cy.get(this.passwordField);
-  }
-  typePassword(password: string) {
-    this.getpasswordField().type(password);
-  }
-  
-  getloginButton() {
-    return cy.get(this.loginButton);
-  }
-  clickLoginButton() {
-    this.getloginButton().click();
-  }
-  getlogoutButton() {
+  // Getter method for logout button
+  private getLogoutButton() {
     return cy.get(this.logoutButton);
   }
-  clicklogoutButton() {
-    this.getlogoutButton().click();
-  } 
 
-  // Method to perform login with a random valid user
-
-  validLogin() { 
-    const username = getRandomUser();
-    this.typeUsername(username);
-    const password = Cypress.env('USER_PASSWORD');
-    this.typePassword(password);
-    this.clickLoginButton();
+  // Action method
+  private clickLogoutButton() {
+    this.getLogoutButton().click();
   }
 
-  // Method to perform login with a random invalid user credentials
-
-  invalidLogin() { 
-    this.typeUsername("locked_out_user");
-    const password = Cypress.env('USER_PASSWORD');
-    this.typePassword(password);
-    this.clickLoginButton();
-    cy.contains('Epic sadface: Sorry, this user has been locked out.').should('be.visible');
+  // Public workflow methods
+  public performValidLogin() {
+    this.validLogin();
   }
-  
 
-  // Method to perform user can log out successfully
-  logout() { 
-    this.typeUsername("standard_user");
-    const password = Cypress.env('USER_PASSWORD');
-    this.typePassword(password);
-    this.clickLoginButton();
-    this.clicklogoutButton();
+  public performInvalidLogin() {
+    this.invalidLogin();
+  }
+
+  public logout() {
+    this.loginWithCredentials('standard_user', Cypress.env('USER_PASSWORD'));
+    // Verify we're logged in
+    cy.get('#menu_button_container').should('be.visible');
+    this.clickLogoutButton();
+    // Verify we're back at login page
+    cy.url().should('include', '/index.html');
     cy.contains('Swag Labs').should('be.visible');
+    cy.get(this.usernameField).should('be.visible');
+    cy.get(this.passwordField).should('be.visible');
   }
-  
- 
+
+  public static Logout() {
+    const logoutPage = new LogoutPage();
+    logoutPage.logout();
+  }
 }

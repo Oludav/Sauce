@@ -1,19 +1,19 @@
- /// <reference types="cypress" />
+/// <reference types="cypress" />
 import { LoginPage } from '../pages/LoginPage';
-const loginPage = new LoginPage();
 
 describe('Login Test', () => {
-   beforeEach(async () => {
+  let loginPage: LoginPage;
+
+  beforeEach(() => {
+    loginPage = new LoginPage();
     cy.visit('/');
-  })
+  });
 
-  
   it('user should be able to login with valid credentials', () => {
-  loginPage.validLogin();
+    loginPage.performValidLogin();
   });
 
-    it('user should be able to login with invalid credentials', () => {
-  loginPage.invalidLogin();
+  it('user should be able to login with invalid credentials', () => {
+    loginPage.performInvalidLogin();
   });
-  
-})
+});
