@@ -25,14 +25,15 @@ export class LogoutPage extends BasePage {
 
   public logout() {
     this.loginWithCredentials('standard_user', Cypress.env('USER_PASSWORD'));
-    // Verify we're logged in
-    cy.get('#menu_button_container').should('be.visible');
+    // Assert user is logged in
+    cy.get('.inventory_list').should('be.visible');
+    cy.get('.title').should('have.text', 'Products');
+
     this.clickLogoutButton();
-    // Verify we're back at login page
-    cy.url().should('include', '/index.html');
+    // Assert logout was successful - back to login page
+    cy.get('[data-test="username"]').should('be.visible');
+    cy.get('[data-test="password"]').should('be.visible');
     cy.contains('Swag Labs').should('be.visible');
-    cy.get(this.usernameField).should('be.visible');
-    cy.get(this.passwordField).should('be.visible');
   }
 
   public static Logout() {

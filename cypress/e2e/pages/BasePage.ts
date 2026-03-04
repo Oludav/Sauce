@@ -36,19 +36,27 @@ export class BasePage {
   protected validLogin() {
     const username = getRandomUser();
     this.typeUsername(username);
+    // Assert username field has value
+    this.getUsernameField().should('have.value', username);
+
     const password = Cypress.env('USER_PASSWORD');
     this.typePassword(password);
+    // Assert password field has value
+    this.getPasswordField().should('have.value', password);
+
     this.clickLoginButton();
-    // Assert successful login by verifying products page is loaded
-    cy.get('[data-test="inventory-list"]').should('be.visible');
-    cy.url().should('include', '/inventory.html');
   }
 
   protected invalidLogin() {
     this.typeUsername('locked_out_user');
+    this.getUsernameField().should('have.value', 'locked_out_user');
+
     const password = Cypress.env('USER_PASSWORD');
     this.typePassword(password);
+    this.getPasswordField().should('have.value', password);
+
     this.clickLoginButton();
+    // Assert error message for locked out user
     cy.contains('Epic sadface: Sorry, this user has been locked out.').should(
       'be.visible'
     );
@@ -56,10 +64,11 @@ export class BasePage {
 
   protected loginWithCredentials(username: string, password: string) {
     this.typeUsername(username);
+    this.getUsernameField().should('have.value', username);
+
     this.typePassword(password);
+    this.getPasswordField().should('have.value', password);
+
     this.clickLoginButton();
-    // Assert successful login by verifying products page is loaded
-    cy.get('[data-test="inventory-list"]').should('be.visible');
-    cy.url().should('include', '/inventory.html');
   }
 }

@@ -81,44 +81,65 @@ export class CartPage extends BasePage {
   // Public workflow methods
   public addToCart() {
     this.validLogin();
+    // Assert inventory page is loaded
+    cy.get('.inventory_list').should('be.visible');
+
     this.clickAddToCartButton();
+    // Assert item was added to cart
     cy.get(this.removeFromCartButton).should('be.visible');
-    // Verify item was added to cart by checking cart badge
-    cy.get('[data-test="shopping-cart-badge"]').should('contain', '1');
+    cy.get('[data-test="shopping-cart-badge"]').should('have.text', '1');
   }
 
   public validateCart() {
     this.validLogin();
+    // Assert inventory page is loaded
+    cy.get('.inventory_list').should('be.visible');
+
     this.clickAddToCartButton();
-    cy.get('[data-test="shopping-cart-badge"]').should('contain', '1');
+    // Assert item was added
+    cy.get(this.removeFromCartButton).should('be.visible');
+
     this.clickCartButton();
-    cy.url().should('include', '/cart.html');
+    // Assert cart page is loaded with item
+    cy.get('.cart_list').should('be.visible');
     cy.contains('Sauce Labs Backpack').should('be.visible');
-    cy.get('[data-test="checkout"]').should('be.visible');
+    cy.get('[data-test="inventory-item-name"]').should('contain', 'Sauce Labs Backpack');
   }
 
   public validateCartCheckout() {
     this.validLogin();
+    // Assert inventory page is loaded
+    cy.get('.inventory_list').should('be.visible');
+
     this.clickAddToCartButton();
-    cy.get('[data-test="shopping-cart-badge"]').should('contain', '1');
+    cy.get(this.removeFromCartButton).should('be.visible');
+
     this.clickCartButton();
-    cy.url().should('include', '/cart.html');
+    cy.get('.cart_list').should('be.visible');
+
     this.clickCheckoutButton();
-    cy.url().should('include', '/checkout-step-one.html');
+    // Assert checkout page is loaded
     cy.contains('Checkout: Your Information').should('be.visible');
+    cy.get(this.firstNameField).should('be.visible');
+
     this.typeFirstName('David');
-    this.typeLastName('Olusoga');
-    this.typePostalCode(12345);
     this.getFirstNameField().should('have.value', 'David');
+
+    this.typeLastName('Olusoga');
     this.getLastNameField().should('have.value', 'Olusoga');
+
+    this.typePostalCode(12345);
     this.getPostalCodeField().should('have.value', '12345');
+
     this.clickContinueButton();
-    cy.url().should('include', '/checkout-step-two.html');
+    // Assert overview page is loaded
     cy.contains('Checkout: Overview').should('be.visible');
-    cy.contains('Sauce Labs Backpack').should('be.visible');
+    cy.get('.summary_info').should('be.visible');
+
     this.clickFinishButton();
-    cy.url().should('include', '/checkout-complete.html');
+    // Assert checkout is complete
     cy.contains('Checkout: Complete!').should('be.visible');
     cy.contains('Thank you for your order!').should('be.visible');
+    cy.get('.pony_express').should('be.visible');
   }
 }

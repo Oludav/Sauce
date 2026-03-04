@@ -24,7 +24,7 @@ export default defineConfig({
     retries: { runMode: 1, openMode: 0 },
     viewportWidth: 1366,
     viewportHeight: 768,
-    specPattern: 'cypress/e2e/specs/**/*.{js,jsx,ts,tsx}',
+    specPattern: 'cypress/e2e/Specs/**/*.{js,jsx,ts,tsx}',
     screenshotOnRunFailure: true,
     video: false,
 
